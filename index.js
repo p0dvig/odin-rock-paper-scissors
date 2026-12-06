@@ -59,7 +59,23 @@ function playRound(computerChoice, humanChoice) {
   }
 }
 
-let computerChoice = getComputerChoice();
-let humanChoice = getHumanChoice();
+function playGame() {
+  for (let i = 1; i <= 5; i++) {
+    console.log("Round: " + i);
 
-playRound(computerChoice, humanChoice);
+    let computerChoice = getComputerChoice();
+    let humanChoice = getHumanChoice();
+
+    playRound(computerChoice, humanChoice);
+  }
+
+  if (humanScore === computerScore){
+    console.log("It's a Draw! Try again.");
+  } else if (humanScore > computerScore) {
+    console.log("You won!!! Amazing powers of observation :)");
+  } else {
+    console.log("You Lost! You are no match for the powers that be :(");
+  }
+}
+
+playGame();
