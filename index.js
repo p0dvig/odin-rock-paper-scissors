@@ -1,5 +1,8 @@
 console.log("Script loaded...");
 
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice() {
   let choice = Math.random() * 10;
 
@@ -14,5 +17,49 @@ function getComputerChoice() {
 
 function getHumanChoice() {
   let choice = prompt("What is your choice").toLowerCase();
-  console.log("You have chosen " + choice);
+  return choice
 }
+
+function playRound(computerChoice, humanChoice) {
+  if (computerChoice === humanChoice) {
+    console.log("Draw! Play again.");
+    return;
+  }
+
+  if (computerChoice === "rock") {
+    if (humanChoice === "paper") {
+      humanScore += 1;
+      console.log("Paper beats Rock! Human wins this round.");
+      return;
+    } else if (humanChoice === "scissors") {
+      computerScore += 1;
+      console.log("Rock beats Scissors! Computer wins this round.");
+      return;
+    }
+  } else if (computerChoice === "paper") {
+    if (humanChoice === "scissors") {
+      humanScore += 1;
+      console.log("Scissors beats Paper! Human wins this round.");
+      return;
+    } else if (humanChoice === "rock") {
+      computerScore += 1;
+      console.log("Paper beats Rock! Computer wins this round.");
+      return;
+    }
+  } else if (computerChoice === "scissors") {
+    if (humanChoice === "rock") {
+      humanScore += 1;
+      console.log("Rock beats Scissors! Human wins this round.");
+      return;
+    } else if (humanChoice === "paper") {
+      computerScore += 1;
+      console.log("Scissors beats Rock! Computer wins this roun.d");
+      return;
+    }
+  }
+}
+
+let computerChoice = getComputerChoice();
+let humanChoice = getHumanChoice();
+
+playRound(computerChoice, humanChoice);
