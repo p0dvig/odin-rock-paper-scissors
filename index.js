@@ -1,7 +1,25 @@
 console.log("Script loaded...");
 
-let humanScore = 0;
-let computerScore = 0;
+const container = document.querySelector("#container");
+const newsDiv = document.querySelector("#news");
+
+const btn1 = document.createElement("button");
+btn1.textContent = "Rock";
+const btn2 = document.createElement("button");
+btn2.textContent = "Paper";
+const btn3 = document.createElement("button");
+btn3.textContent = "Scissors";
+
+container.append(btn1, btn2, btn3);
+
+container.addEventListener('click', (e) => {
+  const btnPressed = e.target.textContent;
+  humanChoice = btnPressed.toLowerCase();
+  let computerChoice = getComputerChoice();
+  playRound(computerChoice);
+});
+
+let humanChoice = "";
 
 function getComputerChoice() {
   let choice = Math.random() * 10;
@@ -15,67 +33,35 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  let choice = prompt("What is your choice").toLowerCase();
-  return choice
-}
-
-function playRound(computerChoice, humanChoice) {
+function playRound(computerChoice) {
   if (computerChoice === humanChoice) {
-    console.log("Draw! Play again.");
+    newsDiv.textContent = "Draw! Play again.";
     return;
   }
 
   if (computerChoice === "rock") {
     if (humanChoice === "paper") {
-      humanScore += 1;
-      console.log("Paper beats Rock! Human wins this round.");
+      newsDiv.textContent = "Paper beats Rock! Human wins this round.";
       return;
     } else if (humanChoice === "scissors") {
-      computerScore += 1;
-      console.log("Rock beats Scissors! Computer wins this round.");
+      newsDiv.textContent = "Rock beats Scissors! Computer wins this round.";
       return;
     }
   } else if (computerChoice === "paper") {
     if (humanChoice === "scissors") {
-      humanScore += 1;
-      console.log("Scissors beats Paper! Human wins this round.");
+      newsDiv.textContent = "Scissors beats Paper! Human wins this round.";
       return;
     } else if (humanChoice === "rock") {
-      computerScore += 1;
-      console.log("Paper beats Rock! Computer wins this round.");
+      newsDiv.textContent = "Paper beats Rock! Computer wins this round.";
       return;
     }
   } else if (computerChoice === "scissors") {
     if (humanChoice === "rock") {
-      humanScore += 1;
-      console.log("Rock beats Scissors! Human wins this round.");
+      newsDiv.textContent = "Rock beats Scissors! Human wins this round.";
       return;
     } else if (humanChoice === "paper") {
-      computerScore += 1;
-      console.log("Scissors beats Rock! Computer wins this roun.d");
+      newsDiv.textContent = "Scissors beats Rock! Computer wins this round.";
       return;
     }
   }
 }
-
-function playGame() {
-  for (let i = 1; i <= 5; i++) {
-    console.log("Round: " + i);
-
-    let computerChoice = getComputerChoice();
-    let humanChoice = getHumanChoice();
-
-    playRound(computerChoice, humanChoice);
-  }
-
-  if (humanScore === computerScore){
-    console.log("It's a Draw! Try again.");
-  } else if (humanScore > computerScore) {
-    console.log("You won!!! Amazing powers of observation :)");
-  } else {
-    console.log("You Lost! You are no match for the powers that be :(");
-  }
-}
-
-playGame();
